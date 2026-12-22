@@ -14,7 +14,7 @@ a{color:inherit;text-decoration:none}b,a:hover{color:#ff3838}
 button{background:#100909;color:white;border:1px solid #a51a1a;border-radius:30px;padding:10px 18px;font:inherit;cursor:pointer}
 button:hover{background:#b31313}
 @media(max-width:550px){footer{justify-content:center}header,footer{font-size:12px}}
-@media(prefers-color-scheme:light){
+html.light {
   body{background:white;color:#073d2d}
   footer{color:#205342}
   b,a:hover{color:#007647}
@@ -30,7 +30,15 @@ const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:
 const {sin,cos,PI,hypot}=Math, tau=PI*2;
 let yaw=0,pitch=0,zoom=1,time=0,last=0,frame,dirty=true;
 const lightMode=matchMedia('(prefers-color-scheme: light)');
-lightMode.addEventListener('change',()=>{dirty=true});
+function updateTheme(){
+  const light=location.hash==='#gh-light-mode-only' ||
+    (location.hash!=='#gh-dark-mode-only' && lightMode.matches);
+  document.documentElement.classList.toggle('light',light);
+  dirty=true;
+}
+lightMode.addEventListener('change',updateTheme);
+window.addEventListener('hashchange',updateTheme);
+updateTheme();
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pause=document.querySelector('#pause');
 function toggle(){playing=!playing;pause.textContent=playing?'Pause':'Play'}
@@ -60,7 +68,7 @@ function resize(){
 onresize=resize;resize();
 function draw(t){
   const w=canvas.width,h=canvas.height,d=frame.data;
-  const light=lightMode.matches;
+  const light=document.documentElement.classList.contains('light');
   new Uint32Array(d.buffer).fill(light?0xffffffff:0xff080808);
   const size=Math.min(w,h)*zoom/8.7,angle=yaw+.52*sin(t),tilt=pitch+.35*cos(t);
   const c=cos(angle),s=sin(angle),a=cos(tilt),b=sin(tilt),e=cos(.19*sin(t)),f=sin(.19*sin(t));
