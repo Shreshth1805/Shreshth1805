@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 155" width="960" height="155"><rect width="960" height="155" fill="#080808"/><text x="38" y="50" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#ff3838">01</text>
+<text x="102" y="50" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fafafa">SAR Change Sentinel</text>
+<text x="38" y="94" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#d2cdcd">Spot new construction in radar images and export changes as GeoJSON.</text>
+<text x="38" y="133" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#ff3838">FastAPI   /   React   /   Leaflet</text>
+<path d="M890 64l24 -24m-23 0h23v23" fill="none" stroke="#ff3636" stroke-width="4"/></svg>
