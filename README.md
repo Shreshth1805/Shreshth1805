@@ -34,6 +34,15 @@ I’m looking for a **Summer 2027 internship** in software engineering or machin
 
 ## GitHub activity
 
+<p align="center">
+  <img width="49%" align="middle" src="https://github-readme-stats.vercel.app/api?username=Shreshth1805&amp;show_icons=true&amp;hide_rank=true&amp;card_width=350&amp;hide_border=true&amp;bg_color=0a0e17&amp;title_color=00e5ff&amp;icon_color=ff2e97&amp;text_color=e6edf3" alt="Shreshth Verma’s GitHub stats including stars, commits, pull requests and issues">
+  <img width="49%" align="middle" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Shreshth1805&amp;layout=compact&amp;card_width=350&amp;langs_count=8&amp;hide_border=true&amp;bg_color=0a0e17&amp;title_color=00e5ff&amp;text_color=e6edf3" alt="Most used languages by code size in my public repositories">
+</p>
+
+<p align="center">
+  <img width="76%" src="https://streak-stats.demolab.com/?user=Shreshth1805&amp;hide_border=true&amp;background=0A0E17&amp;ring=7C4DFF&amp;fire=FF2E97&amp;currStreakLabel=00E5FF&amp;currStreakNum=FFFFFF&amp;sideNums=FFFFFF&amp;sideLabels=00E5FF&amp;dates=C9D1D9" alt="Total GitHub contributions, current streak and longest streak">
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shreshth1805/Shreshth1805/output/github-snake-dark.svg">
   <img src="https://raw.githubusercontent.com/Shreshth1805/Shreshth1805/output/github-snake.svg" width="100%" alt="A snake tracing my GitHub contributions">
