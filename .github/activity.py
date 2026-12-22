@@ -39,3 +39,11 @@ for i, name in enumerate(languages[:8]):
     text(x + 22, y, name, min(22, 345 // max(1, len(name))))
 svg.append("</svg>")
 Path("dist/activity.svg").write_text("\n".join(svg), encoding="utf-8")
+
+light = "\n".join(svg)
+for dark, green in {
+    "#080808": "#ffffff", "#401414": "#cbe9db", "#f5f5f5": "#123f32",
+    "#ff3838": "#006c45", "#ff4848": "#007e50",
+}.items():
+    light = light.replace(dark, green)
+Path("dist/activity-light.svg").write_text(light, encoding="utf-8")
