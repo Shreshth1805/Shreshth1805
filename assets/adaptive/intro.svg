@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 168" width="960" height="168"><rect width="960" height="168" fill="#080808"/><text x="38" y="48" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#ff3838">ABOUT ME</text>
+<text x="38" y="89" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#fafafa">I study Computer Science and Engineering at Thapar Institute (2028).</text>
+<text x="38" y="131" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#d2cdcd">I’m looking for a Summer 2027 software engineering or ML internship.</text>
+<style>@media(prefers-color-scheme:light){[fill="#080808"]{fill:#ffffff}[fill="#ff3838"]{fill:#00744a}[fill="#fafafa"]{fill:#083e2c}[fill="#d2cdcd"]{fill:#315849}}</style></svg>
