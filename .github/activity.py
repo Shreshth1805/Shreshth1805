@@ -1,6 +1,6 @@
 """Render the public stats and language data on a single opaque background."""
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
 from xml.etree import ElementTree as ET
 from html import escape
 
@@ -47,3 +47,39 @@ for dark, green in {
 }.items():
     light = light.replace(dark, green)
 Path("dist/activity-light.svg").write_text(light, encoding="utf-8")
+
+# The embedded SVG inherits GitHub's rendered color scheme.
+def adaptive(name, content):
+    rules = '''<style>@media(prefers-color-scheme:light){
+    :root{background:#fff!important}
+    [fill="#080808"]{fill:#fff}
+    [fill="#f5f5f5"]{fill:#123f32}
+    [fill="#ff3838"],[fill="#ff4848"]{fill:#006c45}
+    [stroke="#401414"]{stroke:#cbe9db}
+    [stroke="#ff3838"]{stroke:#007e50}
+    }</style>'''
+    Path("dist/"+name+".svg").write_text(content.replace("</svg>",rules+"</svg>"), encoding="utf-8")
+
+adaptive("stats", "\n".join(svg))
+snake = Path("dist/red.svg").read_text()
+snake = snake.replace("</style>", '''@media(prefers-color-scheme:light){
+:root{background:#fff;--cs:#00482a;--ce:#ebf4ef;--c0:#ebf4ef;--c1:#a1ebc4;--c2:#56ce91;--c3:#16905a;--c4:#006238}
+}</style>''')
+Path("dist/history.svg").write_text(snake)
+
+with urlopen(Request("https://streak-stats.demolab.com/?user=Shreshth1805&disable_animations=true", headers={"User-Agent":"Mozilla/5.0 (GitHub profile stats)"}),timeout=30) as response:
+    root = ET.fromstring(response.read(250000))
+values = ["".join(n.itertext()).strip() for n in root.findall(".//{*}text")]
+if len(values)!=9 or values[3]!="Current Streak" or values[7]!="Longest Streak":
+    raise ValueError("Unexpected streak format")
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256">',
+       '<rect width="960" height="256" fill="#080808"/>',
+       '<path d="M320 32V222 M640 32V222" stroke="#401414" stroke-width="2"/>',
+       '<circle cx="480" cy="78" r="54" stroke="#ff3838" stroke-width="4" fill="none"/>',
+       '<g text-anchor="middle">']
+for x, num, title, date in [(160,0,1,2),(480,5,3,4),(800,6,7,8)]:
+    text(x,96,values[num],48,weight=700)
+    text(x,172,values[title],26,"#ff3838",700)
+    text(x,211,values[date],19)
+svg.append("</g></svg>")
+adaptive("streak", "\n".join(svg))
