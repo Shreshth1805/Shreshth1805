@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Knot · Shreshth Verma</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font:14px Consolas,monospace}
+canvas{display:block;width:100%;height:100dvh;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{top:4%;letter-spacing:2px}footer{bottom:4%;color:#ccc}
+a{color:inherit;text-decoration:none}b,a:hover{color:#ff3838}
+button{background:#100909;color:white;border:1px solid #a51a1a;border-radius:30px;padding:10px 18px;font:inherit;cursor:pointer}
+button:hover{background:#b31313}
+@media(max-width:550px){footer{justify-content:center}header,footer{font-size:12px}}
+</style>
+<canvas aria-label="A rotating trefoil knot of red particles. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+<header><a href="https://github.com/Shreshth1805">← SHRESHTH VERMA</a><b>PARTICLE KNOT</b></header>
+<footer><span>Drag to rotate · Scroll or pinch to zoom</span><div><button id="pause">Pause</button> <button id="reset">Reset</button></div></footer>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const {sin,cos,PI,hypot}=Math, tau=PI*2;
+let yaw=0,pitch=0,zoom=1,time=0,last=0,frame,dirty=true;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pause=document.querySelector('#pause');
+function toggle(){playing=!playing;pause.textContent=playing?'Pause':'Play'}
+pause.onclick=toggle;
+pause.textContent=playing?'Pause':'Play';
+document.querySelector('#reset').onclick=()=>{yaw=pitch=time=0;zoom=1;dirty=true};
+const points=[];
+let seed=123;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<510;i++){
+  const u=i*tau/510,r=2+.77*cos(3*u),dr=-2.31*sin(3*u);
+  const x=r*cos(2*u),y=r*sin(2*u),z=1.12*sin(3*u);
+  const dx=dr*cos(2*u)-2*y,dy=dr*sin(2*u)+2*x,dz=3.36*cos(3*u);
+  const h=hypot(dx,dy),l=hypot(h,dz);
+  for(let j=0;j<96;j++){
+    const v=tau*j/96+u*3+.025*random();
+    const radius=.76+.12*sin(6*u)+(random()-.5)*.055+(random()<.04?random()*.66:0);
+    const a=radius*cos(v),b=radius*sin(v);
+    points.push([x-a*dy/h-b*dx*dz/(h*l),y+a*dx/h-b*dy*dz/(h*l),z+b*h/l,.3+.7*random()]);
+  }
+}
+function resize(){
+  const scale=Math.min(devicePixelRatio,1600/Math.max(innerWidth,innerHeight));
+  canvas.width=Math.round(innerWidth*scale);canvas.height=Math.round(innerHeight*scale);
+  frame=ctx.createImageData(canvas.width,canvas.height);dirty=true;
+}
+onresize=resize;resize();
+function draw(t){
+  const w=canvas.width,h=canvas.height,d=frame.data;
+  new Uint32Array(d.buffer).fill(0xff080808);
+  const size=Math.min(w,h)*zoom/8.7,angle=yaw+.52*sin(t),tilt=pitch+.35*cos(t);
+  const c=cos(angle),s=sin(angle),a=cos(tilt),b=sin(tilt),e=cos(.19*sin(t)),f=sin(.19*sin(t));
+  for(let i=0;i<points.length;i++){
+    const p=points[i],x=c*p[0]-s*p[2],z=s*p[0]+c*p[2],y=a*p[1]-b*z,depth=b*p[1]+a*z;
+    const k=size*10/(10-depth);
+    const X=Math.floor(w/2+k*(e*x-f*y)),Y=Math.floor(h/2+k*(e*y+f*x));
+    if(X<0||X>=w-2||Y<0||Y>=h-2)continue;
+    const intensity=(115+depth*31)*p[3],n=k>135?3:k>59?2:1;
+    for(let v=0;v<n;v++)for(let u=0;u<n;u++){
+      const j=4*((Y+v)*w+X+u);
+      d[j]+=intensity;d[j+1]+=intensity*.084;d[j+2]+=intensity*.04;
+    }
+  }
+  ctx.putImageData(frame,0,0);
+}
+const touches=new Map();
+function magnify(f){zoom=Math.max(.45,Math.min(3,zoom*f));dirty=true}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)};
+canvas.onlostpointercapture=e=>touches.delete(e.pointerId);
+canvas.onpointermove=e=>{
+  const prev=touches.get(e.pointerId);if(!prev)return;
+  const other=[...touches.values()].find(p=>p!==prev);
+  if(other){
+    const distance=p=>Math.max(1,hypot(p.clientX-other.clientX,p.clientY-other.clientY));
+    magnify(distance(e)/distance(prev));
+  }else{yaw-=(e.clientX-prev.clientX)*.008;pitch-=(e.clientY-prev.clientY)*.008}
+  touches.set(e.pointerId,e);dirty=true;
+};
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))};
+onkeydown=e=>{
+  if(e.key==='ArrowLeft')yaw+=.15;
+  if(e.key==='ArrowRight')yaw-=.15;
+  if(e.key==='ArrowUp')pitch+=.15;
+  if(e.key==='ArrowDown')pitch-=.15;
+  if(e.key==='+')magnify(1.1);
+  if(e.key==='-')magnify(1/1.1);
+  dirty=true;
+};
+function tick(now){
+  if(playing&&!touches.size){time+=Math.min(50,now-last)*.00055;dirty=true}
+  last=now;if(dirty){draw(time);dirty=false}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</html>
