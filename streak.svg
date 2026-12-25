@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256">
+<rect width="960" height="256" fill="#080808"/>
+<path d="M320 32V222 M640 32V222" stroke="#401414" stroke-width="2"/>
+<circle cx="480" cy="78" r="54" stroke="#ff3838" stroke-width="4" fill="none"/>
+<g text-anchor="middle">
+<text x="160" y="96" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#f5f5f5">483</text>
+<text x="160" y="172" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#ff3838">Total Contributions</text>
+<text x="160" y="211" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#f5f5f5">Sep 13, 2024 - Present</text>
+<text x="480" y="96" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#f5f5f5">0</text>
+<text x="480" y="172" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#ff3838">Current Streak</text>
+<text x="480" y="211" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#f5f5f5">Dec 25</text>
+<text x="800" y="96" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#f5f5f5">11</text>
+<text x="800" y="172" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#ff3838">Longest Streak</text>
+<text x="800" y="211" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#f5f5f5">Aug 25 - Sep 4</text>
+</g><style>@media(prefers-color-scheme:light){
+    :root{background:#fff!important}
+    [fill="#080808"]{fill:#fff}
+    [fill="#f5f5f5"]{fill:#123f32}
+    [fill="#ff3838"],[fill="#ff4848"]{fill:#006c45}
+    [stroke="#401414"]{stroke:#cbe9db}
+    [stroke="#ff3838"]{stroke:#007e50}
+    }</style></svg>
